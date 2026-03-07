@@ -35,26 +35,17 @@ namespace DBApp.Serivces
                                 .OrderBy(c => c.Code)
                                 .ToListAsync();
         }
-        public async Task<Course> Get_Course_From_Code(string code) {
+        public async Task<bool> Course_Exists(string code) {
             var course = await _context.Courses.FirstOrDefaultAsync(c => c.Code == code);
-
             if (course == null)
             {
-                throw new ArgumentException($"Course with the code {code} does not exist");
+                return false;
             }
+            if (course.Code != code) {
+                return false;
+            } 
 
-            return course;
-        }
-
-        public async Task<int> Get_Course_Id_From_Name(string name) {
-            var course = await _context.Courses.FirstOrDefaultAsync(c => c.Name == name);
-
-            if (course == null)
-            {
-                throw new ArgumentException($"Course named {name} does not exist");
-            }
-
-            return course.Id;
+            return true;
         }
         public async Task<Course> Get_Course_By_ID(int courseId)
         {

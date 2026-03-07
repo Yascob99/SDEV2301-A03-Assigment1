@@ -150,8 +150,8 @@ public class DBProgram
         {
             Student student = await StudentServices.Get_Student_By_ID(enrollment.StudentId);
             Course course = await CourseServices.Get_Course_By_ID(enrollment.CourseId);
-            Console.WriteLine($"Successfully enrolled {student.FullName} in {course.Name}");
             await EnrollmentServices.Enroll_Student_In_Course(enrollment);
+            Console.WriteLine($"Successfully enrolled {student.FullName} in {course.Name}");
         }
         catch (Exception ex)
         {
@@ -168,8 +168,8 @@ public class DBProgram
         {
             Student student = await StudentServices.Get_Student_By_ID(studentId);
             Course course = await CourseServices.Get_Course_By_ID(courseId);
-            Console.WriteLine($"Successfully dropped {student.FullName} from {course.Name}");
             await EnrollmentServices.Drop_Student_From_Course(studentId, courseId);
+            Console.WriteLine($"Successfully dropped {student.FullName} from {course.Name}");
         }
         catch (Exception ex)
         {
@@ -185,7 +185,7 @@ public class DBProgram
         course.Name = Console.ReadLine() ?? "";
         Console.WriteLine("Course Code:");
         course.Code = Console.ReadLine() ?? "";
-        if (CourseServices.Get_Course_From_Code(course.Code) != null)
+        if (await CourseServices.Course_Exists(course.Code))
         {
             Console.WriteLine($"Course with the code {course.Code} Already exists. Code must be unique.");
         }
@@ -209,7 +209,7 @@ public class DBProgram
         Console.WriteLine("\nCourses:");
         foreach (Course course in courses)
         {
-            List<Student> students = await EnrollmentServices.Students_In_Course(course.Code);
+            IEnumerable<Student> students = await EnrollmentServices.Students_In_Course(course.Code);
             Console.WriteLine($"\tName: {course.Name}");
             Console.WriteLine($"\t\tCourse ID: {course.Id}");
             Console.WriteLine($"\t\tCourse Code: {course.Code}");
@@ -232,6 +232,7 @@ public class DBProgram
         {
             Student student = await StudentServices.Get_Student_By_ID(enrollment.StudentId);
             Course course = await CourseServices.Get_Course_By_ID(enrollment.CourseId);
+            await EnrollmentServices.Enroll_Student_In_Course(enrollment);
             Console.WriteLine($"Successfully enrolled {student.FullName} in {course.Name}");
         }
         catch (Exception ex)
@@ -249,8 +250,8 @@ public class DBProgram
         {
             Student student = await StudentServices.Get_Student_By_ID(studentId);
             Course course = await CourseServices.Get_Course_By_ID(courseId);
-            Console.WriteLine($"Successfully dropped {student.FullName} from {course.Name}");
             await EnrollmentServices.Drop_Student_From_Course(studentId, courseId);
+            Console.WriteLine($"Successfully dropped {student.FullName} from {course.Name}");
         }
         catch (Exception ex)
         {
@@ -326,7 +327,7 @@ public class DBProgram
         Console.WriteLine("\tDrop");
         Console.WriteLine("\tCounts");
         Console.WriteLine("\tBack");
-        string menuChoice = Console.ReadLine() ?? ""; await ListStudents();
+        string menuChoice = Console.ReadLine() ?? "";
         if (menuChoice.ToLower().Trim() == "enroll")
         {
             await EnrollInCourse();
@@ -343,9 +344,9 @@ public class DBProgram
         else if (menuChoice.ToLower().Trim() != "back")
         {
             Console.WriteLine("Invalid Input, please try again.");
-            //Recursive loop.
             await EnrollMenu();
         }
+        
     }
 
     private int GetValidStudentID()

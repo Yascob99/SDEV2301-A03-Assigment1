@@ -33,16 +33,6 @@ namespace DBApp.Serivces
                                 .OrderBy(s => s.FullName)
                                 .ToListAsync();
         }
-
-        public async Task<int> Get_Student_Id_From_Name(string name) {
-            var student = await _context.Students.FirstOrDefaultAsync(s => s.FullName == name);
-
-            if (student == null) {
-                throw new ArgumentException($"Student {name} does not exist");
-            }
-
-            return student.Id;
-        }
         public async Task<Student> Get_Student_By_ID(int studentId) {
             var student = await _context.Students.FirstOrDefaultAsync(s => s.Id == studentId);
 

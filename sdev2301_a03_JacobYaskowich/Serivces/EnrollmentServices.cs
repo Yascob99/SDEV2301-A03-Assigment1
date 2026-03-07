@@ -65,9 +65,14 @@ namespace DBApp.Serivces
             {
                 throw new ArgumentException($"Course {courseCode} does not exist");
             }
-            var enrollments = await _context.Enrollments.Where(e => e.CourseId == course.Id).ToListAsync();
-            var students = await _context.Students.Join(enrollments, s => s.Id, e => e.StudentId, (s, e) => s).ToListAsync();
-            return students;
+            var studentIds = await _context.Enrollments
+                                .Where(e => e.CourseId == course.Id)
+                                .Select(e => e.StudentId)
+                                .ToListAsync();
+            var classList = await _context.Students
+                                    .Where(s => studentIds.Contains(s.Id))
+                                    .ToListAsync();
+            return classList;
         }
 
         public async Task Course_Enrollment_Counts() {

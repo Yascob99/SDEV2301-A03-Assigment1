@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("sdev2301_a03_JacobYaskowich")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c44d52e971d0a415dc7bad0c10175f5e9dfa31db")]
 [assembly: System.Reflection.AssemblyProductAttribute("sdev2301_a03_JacobYaskowich")]
 [assembly: System.Reflection.AssemblyTitleAttribute("sdev2301_a03_JacobYaskowich")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
