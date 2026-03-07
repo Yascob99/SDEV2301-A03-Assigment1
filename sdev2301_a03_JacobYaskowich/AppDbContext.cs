@@ -52,9 +52,7 @@ namespace DBApp
 
             modelBuilder.Entity<Enrollment>(entity =>
             {
-                entity.HasKey(e => e.StudentId);
-                entity.HasKey(e => e.CourseId);
-
+                entity.HasKey(e => new { e.StudentId, e.CourseId });
             });
         }
     }
